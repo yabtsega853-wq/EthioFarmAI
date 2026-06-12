@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>🌿 Farmer Health AI | ጤና ረዳት</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a5c2a 0%, #2d8a47 50%, #1a5c2a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo-icon {
+            font-size: 56px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a5c2a;
+            line-height: 1.3;
+        }
+
+        .logo p {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        /* Language buttons */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .lang-btn {
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 12px;
+            padding: 12px 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover { border-color: #2d8a47; background: #f0faf3; }
+
+        .lang-btn.active {
+            border-color: #1a5c2a;
+            background: #e8f5ec;
+        }
+
+        .lang-btn .flag { font-size: 24px; display: block; margin-bottom: 4px; }
+        .lang-btn .name { font-size: 13px; font-weight: 600; color: #222; }
+        .lang-btn .native { font-size: 11px; color: #666; }
+
+        /* Category buttons */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .cat-btn {
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover { border-color: #2d8a47; background: #f0faf3; }
+
+        .cat-btn.active {
+            border-color: #1a5c2a;
+            background: #e8f5ec;
+        }
+
+        .cat-icon { font-size: 32px; }
+
+        .cat-info .cat-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .cat-info .cat-desc {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .start-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1a5c2a, #2d8a47);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26,92,42,0.4);
+        }
+
+        .start-btn:active { transform: translateY(0); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <h1>Farmer Health AI<br>የገበሬ ጤና ረዳት</h1>
+        <p>Ethiopia | ኢትዮጵያ</p>
+    </div>
+
+    <!-- Language Selection -->
+    <div class="section-title">🌐 Choose Language / ቋንቋ ይምረጡ</div>
+    <div class="lang-grid">
+        <button class="lang-btn active" onclick="selectLang(this, 'amharic')">
+            <span class="flag">🇪🇹</span>
+            <span class="name">Amharic</span>
+            <span class="native">አማርኛ</span>
+        </button>
+        <button class="lang-btn" onclick="selectLang(this, 'oromiffa')">
+            <span class="flag">🇪🇹</span>
+            <span class="name">Oromiffa</span>
+            <span class="native">Afaan Oromoo</span>
+        </button>
+        <button class="lang-btn" onclick="selectLang(this, 'tigrinya')">
+            <span class="flag">🇪🇹</span>
+            <span class="name">Tigrinya</span>
+            <span class="native">ትግርኛ</span>
+        </button>
+        <button class="lang-btn" onclick="selectLang(this, 'somali')">
+            <span class="flag">🇸🇴</span>
+            <span class="name">Somali</span>
+            <span class="native">Soomaali</span>
+        </button>
+    </div>
+
+    <!-- Category Selection -->
+    <div class="section-title">📋 Choose Topic / ርዕስ ይምረጡ</div>
+    <div class="cat-grid">
+        <button class="cat-btn active" onclick="selectCat(this, 'human')">
+            <span class="cat-icon">🧑‍⚕️</span>
+            <div class="cat-info">
+                <div class="cat-name">Human Health / የሰው ጤና</div>
+                <div class="cat-desc">Symptoms, first aid, medicine / ምልክቶች, ቀዳሚ ዕርዳታ</div>
+            </div>
+        </button>
+        <button class="cat-btn" onclick="selectCat(this, 'livestock')">
+            <span class="cat-icon">🐄</span>
+            <div class="cat-info">
+                <div class="cat-name">Livestock / የእንስሳት ጤና</div>
+                <div class="cat-desc">Cattle, goats, sheep, chickens / ከብቶች, ፍየሎች</div>
+            </div>
+        </button>
+        <button class="cat-btn" onclick="selectCat(this, 'plant')">
+            <span class="cat-icon">🌱</span>
+            <div class="cat-info">
+                <div class="cat-name">Plants & Crops / ሰብሎች</div>
+                <div class="cat-desc">Disease, pests, soil / በሽታ, ተባዮች, አፈር</div>
+            </div>
+        </button>
+    </div>
+
+    <button class="start-btn" onclick="startChat()">
+        ➤ Start / ጀምር
+    </button>
+</div>
+
+<script>
+    let selectedLang = 'amharic';
+    let selectedCat = 'human';
+
+    function selectLang(btn, lang) {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedLang = lang;
+    }
+
+    function selectCat(btn, cat) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCat = cat;
+    }
+
+    function startChat() {
+        window.location.href = `/chat/?language=${selectedLang}&category=${selectedCat}`;
+    }
+</script>
+</body>
+</html>
